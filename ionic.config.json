@@ -1,0 +1,7 @@
+{
+  "name": "assignment15",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "react-vite"
+}
