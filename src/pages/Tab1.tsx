@@ -32,7 +32,9 @@ const Tab1: React.FC = () => {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    fetch('https://dev-assignment11sql.pantheonsite.io/wp-json/twentytwentyfive-child/v1/movies')
+    const apiUrl = `https://dev-assignment11sql.pantheonsite.io/wp-json/twentytwentyfive-child/v1/movies?cors_test=${Date.now()}`;
+
+    fetch(apiUrl, { cache: 'no-store' })
       .then((response) => {
         if (!response.ok) {
           throw new Error('Could not load movies.');

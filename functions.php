@@ -1,6 +1,18 @@
 
 <?php
 
+// Allow the Ionic desktop browser and Android app to access the REST API.
+add_filter( 'allowed_http_origins', 'assignment16_allow_ionic_origins' );
+
+function assignment16_allow_ionic_origins( $origins ) {
+
+    $origins[] = 'http://localhost:8100';
+    $origins[] = 'https://localhost';
+
+    return $origins;
+}
+
+
 // Load the parent theme stylesheet.
 add_action( 'wp_enqueue_scripts', 'assignment12_enqueue_parent_styles' );
 
@@ -10,6 +22,7 @@ function assignment12_enqueue_parent_styles() {
         get_template_directory_uri() . '/style.css'
     );
 }
+
 
 // Register all custom REST API endpoints.
 add_action( 'rest_api_init', function () {
@@ -43,6 +56,7 @@ add_action( 'rest_api_init', function () {
     ));
 });
 
+
 // Retrieve posts belonging to the requested category.
 function assignment12_get_latest_posts_by_category( $request ) {
 
@@ -65,6 +79,7 @@ function assignment12_get_latest_posts_by_category( $request ) {
 
     return $response;
 }
+
 
 // Convert image attachment IDs into image URLs.
 function assignment16_add_image_urls( $items ) {
@@ -89,6 +104,7 @@ function assignment16_add_image_urls( $items ) {
 
     return $items;
 }
+
 
 // Retrieve Movies using a custom SQL query.
 function assignment14_get_movies() {
@@ -135,6 +151,7 @@ function assignment14_get_movies() {
     return new WP_REST_Response( $movies, 200 );
 }
 
+
 // Retrieve Games using a custom SQL query.
 function assignment14_get_games() {
 
@@ -179,6 +196,7 @@ function assignment14_get_games() {
 
     return new WP_REST_Response( $games, 200 );
 }
+
 
 // Retrieve Books using a custom SQL query.
 function assignment14_get_books() {

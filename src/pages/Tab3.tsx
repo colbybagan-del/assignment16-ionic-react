@@ -32,7 +32,9 @@ const Tab3: React.FC = () => {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    fetch('https://dev-assignment11sql.pantheonsite.io/wp-json/twentytwentyfive-child/v1/games')
+    const apiUrl = `https://dev-assignment11sql.pantheonsite.io/wp-json/twentytwentyfive-child/v1/games?cors_test=${Date.now()}`;
+
+    fetch(apiUrl, { cache: 'no-store' })
       .then((response) => {
         if (!response.ok) {
           throw new Error('Could not load games.');
